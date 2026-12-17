@@ -65,19 +65,74 @@
       ]
     },
     {
+      "id": "vertical-slice",
+      "name": "Vertical Slice Web API",
+      "status": "stable",
+      "path": "templates/vertical-slice",
+      "description": "An ASP.NET Core Web API in one project, organized by feature: each use case is one file holding its command or query (also the HTTP request), validator, handler, response and REPR endpoint. Commands change data through DDD aggregates and a unit of work; queries read the DbContext directly. Uses every Arcanic Kit library, with OpenTelemetry and .NET Aspire. Sample domain: products and orders, the same API as clean-architecture.",
+      "useWhen": [
+        "A new HTTP API where features change independently and the team wants each change in one place",
+        "Less ceremony than layered projects, while keeping domain rules in aggregates",
+        "A side-by-side comparison with the clean-architecture template, which implements the same API"
+      ],
+      "architecture": "vertical-slice",
+      "dotnet": "net11.0",
+      "database": "sqlite",
+      "requiresDocker": false,
+      "solution": "templates/vertical-slice/VerticalSlice.slnx",
+      "entryPoints": {
+        "appHost": "templates/vertical-slice/aspire/VerticalSlice.AppHost/VerticalSlice.AppHost.csproj",
+        "webApi": "templates/vertical-slice/src/VerticalSlice.WebApi/VerticalSlice.WebApi.csproj"
+      },
+      "docs": {
+        "readme": "templates/vertical-slice/README.md",
+        "conventions": "templates/vertical-slice/AGENTS.md"
+      },
+      "packagesFile": "templates/vertical-slice/Directory.Packages.props",
+      "packages": [
+        "Arcanic.Endpoints",
+        "Arcanic.Endpoints.FluentValidation",
+        "Arcanic.Endpoints.Health",
+        "Arcanic.Endpoints.OpenTelemetry",
+        "Arcanic.Endpoints.Result",
+        "Arcanic.Endpoints.Security",
+        "Arcanic.FluentValidation",
+        "Arcanic.Mediator.Command",
+        "Arcanic.Mediator.Event",
+        "Arcanic.Mediator.OpenTelemetry",
+        "Arcanic.Mediator.Query",
+        "Arcanic.Repository.EntityFrameworkCore",
+        "Arcanic.Repository.OpenTelemetry",
+        "Arcanic.Result"
+      ],
+      "features": [
+        "vertical-slice",
+        "single-project",
+        "ddd-aggregates",
+        "cqrs",
+        "domain-events",
+        "pipeline-behaviors",
+        "repr-endpoints",
+        "api-versioning",
+        "request-validation",
+        "result-pattern",
+        "repository",
+        "unit-of-work",
+        "ef-core-migrations",
+        "rate-limiting",
+        "health-checks",
+        "opentelemetry",
+        "aspire",
+        "openapi",
+        "unit-tests"
+      ]
+    },
+    {
       "id": "modular-monolith",
       "name": "Modular Monolith",
       "status": "planned",
       "path": "templates/modular-monolith",
       "description": "Several business modules in one deployable app, each with its own layers and data, talking through events.",
-      "features": []
-    },
-    {
-      "id": "vertical-slice",
-      "name": "Vertical Slice Web API",
-      "status": "planned",
-      "path": "templates/vertical-slice",
-      "description": "Features organized as self-contained slices (endpoint, handler and data access together) instead of layers.",
       "features": []
     }
   ]

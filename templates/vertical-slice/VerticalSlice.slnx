@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VerticalSlice.WebApi/VerticalSlice.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/aspire/">
+    <Project Path="aspire/VerticalSlice.AppHost/VerticalSlice.AppHost.csproj" />
+    <Project Path="aspire/VerticalSlice.ServiceDefaults/VerticalSlice.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VerticalSlice.UnitTests/VerticalSlice.UnitTests.csproj" />
+  </Folder>
+</Solution>

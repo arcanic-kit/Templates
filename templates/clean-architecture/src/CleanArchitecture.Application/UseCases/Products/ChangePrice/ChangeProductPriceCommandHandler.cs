@@ -10,7 +10,8 @@ public sealed class ChangeProductPriceCommandHandler(IUnitOfWork unitOfWork) : I
     public async Task<Result> HandleAsync(ChangeProductPriceCommand command, CancellationToken cancellationToken = default)
     {
         // Loaded through the write side, so the change below is tracked and saved.
-        var product = await unitOfWork.GetRepository<IProductRepository>().GetByIdAsync(command.Id, cancellationToken);
+        var productRepository = unitOfWork.GetRepository<IProductRepository>();
+        var product = await productRepository.GetByIdAsync(command.Id, cancellationToken);
 
         if (product is null)
         {

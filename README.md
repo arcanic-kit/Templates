@@ -36,8 +36,10 @@
 | Template | What it is | Status |
 |---|---|---|
 | 🏛️ [**Clean Architecture**](templates/clean-architecture) | An ASP.NET Core Web API in four layers (Domain, Application, Infrastructure, WebApi) using every Arcanic library: REPR endpoints, CQRS, the Result pattern, repositories with a unit of work, validation, OpenTelemetry and .NET Aspire. | ✅ Stable |
+| 🍰 [**Vertical Slice**](templates/vertical-slice) | The same API in one project, organized by feature: each use case is one file, from its endpoint to its data access. Commands go through the aggregates; queries read the database directly. | ✅ Stable |
 | 🧱 Modular Monolith | Business modules in one app, each with its own layers and data, talking through events. | 🗓️ Planned |
-| 🍰 Vertical Slice | Features as self-contained slices instead of layers. | 🗓️ Planned |
+
+> ⚖️ Not sure which one to pick? Both stable templates implement the same API with the same libraries: the [Vertical Slice README](templates/vertical-slice) compares them side by side.
 
 ## 🚀 Quick start
 
@@ -47,19 +49,19 @@ You need the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 git clone https://github.com/arcanic-kit/Templates.git
-cd Templates/templates/clean-architecture
+cd Templates/templates/clean-architecture     # or templates/vertical-slice
 ```
 
 ### 2️⃣ Run a template
 
 ```bash
-dotnet run --project aspire/CleanArchitecture.AppHost   # the API and the Aspire dashboard
+dotnet run --project aspire/CleanArchitecture.AppHost   # or aspire/VerticalSlice.AppHost: the API and the Aspire dashboard
 dotnet test                                             # the tests
 ```
 
 ### 3️⃣ Call the API
 
-Open the Scalar UI at http://localhost:5180/scalar, or send the requests of the template's `.http` file from your editor.
+Open the Scalar UI (http://localhost:5180/scalar for Clean Architecture, :5190 for Vertical Slice), or send the requests of the template's `.http` file from your editor.
 
 > 💡 Each template's README has the details: what it shows, how a request flows through it, and its project layout.
 
@@ -76,6 +78,7 @@ Open the Scalar UI at http://localhost:5180/scalar, or send the requests of the 
 | | [Mediator](https://github.com/arcanic-kit/Mediator) | [Result](https://github.com/arcanic-kit/Result) | [FluentValidation](https://github.com/arcanic-kit/FluentValidation) | [Endpoints](https://github.com/arcanic-kit/Endpoints) | [Repository](https://github.com/arcanic-kit/Repository) |
 |---|:-:|:-:|:-:|:-:|:-:|
 | Clean Architecture | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vertical Slice | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 🤖 For AI agents
 

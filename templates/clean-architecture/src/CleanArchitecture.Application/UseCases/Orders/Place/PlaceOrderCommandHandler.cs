@@ -18,7 +18,8 @@ public sealed class PlaceOrderCommandHandler(IUnitOfWork unitOfWork, IPublisher 
     public async Task<Result<Guid>> HandleAsync(PlaceOrderCommand command, CancellationToken cancellationToken = default)
     {
         var productIds = command.Lines.Select(static line => line.ProductId).Distinct().ToArray();
-        var products = (await unitOfWork.GetRepository<IProductReadRepository>().GetByIdsAsync(productIds, cancellationToken))
+        var productReadRepository = unitOfWork.GetRepository<IProductReadRepository>();
+        var products = (await productReadRepository.GetByIdsAsync(productIds, cancellationToken))
             .ToDictionary(static product => product.Id);
 
         var items = new List<OrderItem>(command.Lines.Count);
@@ -41,7 +42,8 @@ public sealed class PlaceOrderCommandHandler(IUnitOfWork unitOfWork, IPublisher 
             return order.Error;
         }
 
-        await unitOfWork.GetRepository<IOrderRepository>().AddAsync(order.Value, cancellationToken);
+        var orderRepository = unitOfWork.GetRepository<IOrderRepository>();
+        await orderRepository.AddAsync(order.Value, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         // Published after the save, so a handler never reacts to an order that wasn't stored.

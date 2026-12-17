@@ -10,7 +10,8 @@ public sealed class GetProductByIdQueryHandler(IUnitOfWork unitOfWork) : IQueryH
 {
     public async Task<Result<ProductDto>> HandleAsync(GetProductByIdQuery query, CancellationToken cancellationToken = default)
     {
-        var product = await unitOfWork.GetRepository<IProductReadRepository>().GetByIdAsync(query.Id, cancellationToken);
+        var productReadRepository = unitOfWork.GetRepository<IProductReadRepository>();
+        var product = await productReadRepository.GetByIdAsync(query.Id, cancellationToken);
 
         return product is null ? ProductErrors.NotFound(query.Id) : ProductDto.From(product);
     }

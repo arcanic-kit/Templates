@@ -72,7 +72,7 @@ Dependencies only point inward. Never add a `ProjectReference` that points outwa
 ### Application
 - **One folder per use case**: `UseCases/<Aggregate>/<Action>/` with `<Action><Aggregate>Command.cs` (or `Query`) and its handler in `...Handler.cs`. The folder mirrors the endpoint's folder without the version.
 - Commands implement `ICommand<Result>` or `ICommand<Result<T>>`; queries implement `IQuery<Result<T>>`. **Every handler returns a `Result`.**
-- Handlers inject `IUnitOfWork` and get repositories from it: `unitOfWork.GetRepository<IOrderRepository>()`. Never inject a repository or `AppDbContext` directly.
+- Handlers inject `IUnitOfWork` and get repositories from it, each into a variable named after its interface, ending in `Repository`: `var orderRepository = unitOfWork.GetRepository<IOrderRepository>();`, `var productReadRepository = unitOfWork.GetRepository<IProductReadRepository>();`. Never chain a call on `GetRepository<...>()`, and never inject a repository or `AppDbContext` directly.
 - **A command stages its changes and calls `unitOfWork.SaveChangesAsync` exactly once**, at the end, so everything is saved in one transaction. A tracked entity loaded from the write side needs no `Update` call before saving; a root whose child collection changed is staged with `Update`.
 - **A query reads through the read side only** and never saves.
 - Handlers return DTOs (`<Aggregate>Dto` in `UseCases/<Aggregate>/`, with a static `From(entity)`), never entities.

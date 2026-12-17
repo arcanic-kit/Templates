@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- The whole application in one project, organized by feature instead of by layer:
+       - Features/<Area>/<Slice>.cs: one file per use case, from its HTTP endpoint to its data access;
+       - Domain/: the aggregates and their rules, shared by the slices;
+       - Infrastructure/: EF Core, the repositories and the outside world (email);
+       - Common/: what every slice shares (the API version group, the pipeline behavior, the email abstraction). -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Endpoints" />
+    <PackageReference Include="Arcanic.Endpoints.FluentValidation" />
+    <PackageReference Include="Arcanic.Endpoints.Health" />
+    <PackageReference Include="Arcanic.Endpoints.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Endpoints.Result" />
+    <PackageReference Include="Arcanic.Endpoints.Security" />
+    <PackageReference Include="Arcanic.FluentValidation" />
+    <PackageReference Include="Arcanic.Mediator.Command" />
+    <PackageReference Include="Arcanic.Mediator.Event" />
+    <PackageReference Include="Arcanic.Mediator.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Mediator.Query" />
+    <PackageReference Include="Arcanic.Repository.EntityFrameworkCore" />
+    <PackageReference Include="Arcanic.Repository.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Result" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <!-- For `dotnet ef` (migrations), at design time only: not shipped with the app. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\aspire\VerticalSlice.ServiceDefaults\VerticalSlice.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <!-- The unit tests reach the internal handlers (the slices' business logic). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="VerticalSlice.UnitTests" />
+  </ItemGroup>
+
+</Project>

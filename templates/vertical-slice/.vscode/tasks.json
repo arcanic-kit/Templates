@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Build the solution",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/VerticalSlice.slnx", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "detail": "Run every unit test",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "--solution", "${workspaceFolder}/VerticalSlice.slnx"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "watch WebApi",
+      "detail": "Run the Web API and restart it on every change (hot reload)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "run", "--project", "${workspaceFolder}/src/VerticalSlice.WebApi/VerticalSlice.WebApi.csproj", "--launch-profile", "http"],
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "ef: add migration",
+      "detail": "Add an EF Core migration for the current model",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "ef", "migrations", "add", "${input:migrationName}",
+        "--project", "${workspaceFolder}/src/VerticalSlice.WebApi",
+        "--output-dir", "Infrastructure/Persistence/Migrations"
+      ],
+      "dependsOn": "restore tools",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "restore tools",
+      "detail": "Restore the local .NET tools (dotnet-ef)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["tool", "restore"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "migrationName",
+      "type": "promptString",
+      "description": "Name of the migration (PascalCase, e.g. AddCustomerName)"
+    }
+  ]
+}

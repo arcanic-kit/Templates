@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- One test project, laid out like the app: Domain/ for the aggregates' rules, Features/<Area>/ for each slice's
+       handler and validator. The handlers are internal; the Web API makes them visible to this project. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.FluentValidation.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\VerticalSlice.WebApi\VerticalSlice.WebApi.csproj" />
+  </ItemGroup>
+
+</Project>

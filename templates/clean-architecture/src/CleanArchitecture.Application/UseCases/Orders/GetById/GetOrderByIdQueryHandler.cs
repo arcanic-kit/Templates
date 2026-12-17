@@ -9,7 +9,8 @@ public sealed class GetOrderByIdQueryHandler(IUnitOfWork unitOfWork) : IQueryHan
 {
     public async Task<Result<OrderDto>> HandleAsync(GetOrderByIdQuery query, CancellationToken cancellationToken = default)
     {
-        var order = await unitOfWork.GetRepository<IOrderReadRepository>().GetWithLinesAsync(query.Id, cancellationToken);
+        var orderReadRepository = unitOfWork.GetRepository<IOrderReadRepository>();
+        var order = await orderReadRepository.GetWithLinesAsync(query.Id, cancellationToken);
 
         return order is null ? OrderErrors.NotFound(query.Id) : OrderDto.From(order);
     }

@@ -12,7 +12,6 @@ public sealed class CreateProductCommandHandler(IUnitOfWork unitOfWork) : IComma
     public async Task<Result<Guid>> HandleAsync(CreateProductCommand command, CancellationToken cancellationToken = default)
     {
         var productRepository = unitOfWork.GetRepository<IProductRepository>();
-
         if (await productRepository.SkuExistsAsync(Product.NormalizeSku(command.Sku), cancellationToken))
         {
             return ProductErrors.DuplicateSku(Product.NormalizeSku(command.Sku));

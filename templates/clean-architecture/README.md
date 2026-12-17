@@ -18,6 +18,8 @@
 
 A small online shop with two aggregates, **Products** and **Orders**, written as a real application would be: CQRS use cases, REPR endpoints, the Result pattern, repositories with a unit of work, validation, OpenTelemetry and .NET Aspire.
 
+> ⚖️ The [Vertical Slice template](../vertical-slice) implements the same API in one project, organized by feature: compare the two to choose.
+
 ## 🌟 What it shows
 
 | Concern | How | Library |

@@ -9,7 +9,8 @@ public sealed class DeactivateProductCommandHandler(IUnitOfWork unitOfWork) : IC
 {
     public async Task<Result> HandleAsync(DeactivateProductCommand command, CancellationToken cancellationToken = default)
     {
-        var product = await unitOfWork.GetRepository<IProductRepository>().GetByIdAsync(command.Id, cancellationToken);
+        var productRepository = unitOfWork.GetRepository<IProductRepository>();
+        var product = await productRepository.GetByIdAsync(command.Id, cancellationToken);
 
         if (product is null)
         {

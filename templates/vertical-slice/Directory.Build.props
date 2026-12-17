@@ -1,0 +1,18 @@
+<Project>
+
+  <!-- Settings shared by every project of the solution. Projects never redeclare them. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Code style from .editorconfig, checked by the build. The compiler reports unused usings (IDE0005) only for
+         projects that generate XML documentation, so every project does, without warning about missing comments. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+</Project>
