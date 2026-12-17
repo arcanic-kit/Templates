@@ -1,0 +1,84 @@
+{
+  "$comment": "The catalog of templates, read by people, CI (.github/workflows/build.yml builds every template whose status is not 'planned') and AI agents. Keep it in step with templates/: see docs/adding-a-template.md.",
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "clean-architecture",
+      "name": "Clean Architecture Web API",
+      "status": "stable",
+      "path": "templates/clean-architecture",
+      "description": "An ASP.NET Core Web API in four layers (Domain, Application, Infrastructure, WebApi) using every Arcanic Kit library: REPR endpoints, CQRS use cases, the Result pattern, repositories with a unit of work, request validation, OpenTelemetry and .NET Aspire. Sample domain: products and orders.",
+      "useWhen": [
+        "A new HTTP API with real business rules that should stay independent of the database and the web framework",
+        "A reference for how the Arcanic libraries fit together in one solution"
+      ],
+      "architecture": "clean-architecture",
+      "dotnet": "net11.0",
+      "database": "sqlite",
+      "requiresDocker": false,
+      "solution": "templates/clean-architecture/CleanArchitecture.slnx",
+      "entryPoints": {
+        "appHost": "templates/clean-architecture/aspire/CleanArchitecture.AppHost/CleanArchitecture.AppHost.csproj",
+        "webApi": "templates/clean-architecture/src/CleanArchitecture.WebApi/CleanArchitecture.WebApi.csproj"
+      },
+      "docs": {
+        "readme": "templates/clean-architecture/README.md",
+        "conventions": "templates/clean-architecture/AGENTS.md"
+      },
+      "packagesFile": "templates/clean-architecture/Directory.Packages.props",
+      "packages": [
+        "Arcanic.Endpoints",
+        "Arcanic.Endpoints.FluentValidation",
+        "Arcanic.Endpoints.Health",
+        "Arcanic.Endpoints.OpenTelemetry",
+        "Arcanic.Endpoints.Result",
+        "Arcanic.Endpoints.Security",
+        "Arcanic.FluentValidation",
+        "Arcanic.Mediator.Command",
+        "Arcanic.Mediator.Event",
+        "Arcanic.Mediator.OpenTelemetry",
+        "Arcanic.Mediator.Query",
+        "Arcanic.Repository.Abstractions",
+        "Arcanic.Repository.EntityFrameworkCore",
+        "Arcanic.Repository.OpenTelemetry",
+        "Arcanic.Result"
+      ],
+      "features": [
+        "clean-architecture",
+        "ddd-aggregates",
+        "cqrs",
+        "domain-events",
+        "pipeline-behaviors",
+        "repr-endpoints",
+        "api-versioning",
+        "request-validation",
+        "result-pattern",
+        "repository",
+        "unit-of-work",
+        "ef-core-migrations",
+        "rate-limiting",
+        "health-checks",
+        "opentelemetry",
+        "aspire",
+        "openapi",
+        "unit-tests"
+      ]
+    },
+    {
+      "id": "modular-monolith",
+      "name": "Modular Monolith",
+      "status": "planned",
+      "path": "templates/modular-monolith",
+      "description": "Several business modules in one deployable app, each with its own layers and data, talking through events.",
+      "features": []
+    },
+    {
+      "id": "vertical-slice",
+      "name": "Vertical Slice Web API",
+      "status": "planned",
+      "path": "templates/vertical-slice",
+      "description": "Features organized as self-contained slices (endpoint, handler and data access together) instead of layers.",
+      "features": []
+    }
+  ]
+}

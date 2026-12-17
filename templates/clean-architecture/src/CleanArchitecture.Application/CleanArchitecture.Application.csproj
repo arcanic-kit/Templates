@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The use cases: Arcanic.Mediator commands, queries and events, and their handlers. Depends on the Domain only;
+       what the use cases need from the outside world is reached through interfaces that Infrastructure implements. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Mediator.Command" />
+    <PackageReference Include="Arcanic.Mediator.Event" />
+    <PackageReference Include="Arcanic.Mediator.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Mediator.Query" />
+    <PackageReference Include="Arcanic.Result" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanArchitecture.Domain\CleanArchitecture.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

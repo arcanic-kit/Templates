@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    // C#: debugging (the "WebApi" launch configuration) and IntelliSense.
+    "ms-dotnettools.csharp",
+    // C# Dev Kit: the solution explorer, the test explorer, and the "AppHost (Aspire dashboard)" launch configuration.
+    "ms-dotnettools.csdevkit",
+    // REST Client: sends the requests of src/CleanArchitecture.WebApi/CleanArchitecture.WebApi.http.
+    "humao.rest-client",
+    // .editorconfig support, for the code style the build enforces.
+    "editorconfig.editorconfig"
+  ]
+}

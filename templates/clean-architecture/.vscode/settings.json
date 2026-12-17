@@ -1,0 +1,4 @@
+{
+  // The solution C# Dev Kit loads when the folder opens.
+  "dotnet.defaultSolution": "CleanArchitecture.slnx"
+}

@@ -1,0 +1,71 @@
+name: Build and Test
+
+# Every template must build without warnings and pass its tests. Templates are found in templates.json (any whose
+# status isn't "planned"), so a new template is checked as soon as it's added to the catalog.
+# The weekly run catches a new Arcanic or .NET release that breaks a template before a reader does.
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    outputs:
+      templates: ${{ steps.list.outputs.templates }}
+    steps:
+    - uses: actions/checkout@v7
+
+    # Fails when a template listed as available has no folder, or a folder under templates/ isn't in the catalog.
+    - name: Check the catalog
+      run: |
+        listed=$(jq -r '.templates[] | select(.status != "planned") | .path' templates.json | sort)
+        present=$(find templates -mindepth 1 -maxdepth 1 -type d | sort)
+        if [ "$listed" != "$present" ]; then
+          echo "templates.json and templates/ disagree."; echo "Listed:"; echo "$listed"; echo "Present:"; echo "$present"
+          exit 1
+        fi
+
+    - name: List the templates
+      id: list
+      run: echo "templates=$(jq -c '[.templates[] | select(.status != "planned") | {id, path, solution}]' templates.json)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: catalog
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template: ${{ fromJson(needs.catalog.outputs.templates) }}
+    name: ${{ matrix.template.id }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.template.path }}
+
+    steps:
+    - uses: actions/checkout@v7
+
+    # The SDK version comes from the template's own global.json.
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: ${{ matrix.template.path }}/global.json
+
+    - name: Restore
+      run: dotnet restore
+
+    # Warnings are errors (Directory.Build.props), code style included.
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Test
+      run: dotnet test --configuration Release --no-build

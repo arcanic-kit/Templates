@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Aspire AppHost: starts the Web API next to the Aspire dashboard, which receives its logs, traces and metrics.
+       Orchestration only: no business code here. The API is added by path in AppHost.cs (AddDotnetProject, Aspire 17),
+       so it needs no ProjectReference. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>1371d20e-0fd9-43e5-870d-e1ebc4c9e8e8</UserSecretsId>
+    <!-- Run with `dotnet run`, not the Aspire CLI, so the CLI bundle isn't needed. -->
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+  </ItemGroup>
+
+</Project>

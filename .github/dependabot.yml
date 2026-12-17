@@ -1,0 +1,20 @@
+# Keeps the templates on the latest Arcanic, .NET and test packages. Each template is its own NuGet root (its own
+# Directory.Packages.props), so each gets its own entry: add one per new template.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /templates/clean-architecture
+    schedule:
+      interval: weekly
+    groups:
+      arcanic:
+        patterns: [ "Arcanic.*" ]
+      dotnet:
+        patterns: [ "Microsoft.*", "Aspire.*", "OpenTelemetry*" ]
+      tests:
+        patterns: [ "xunit*", "NSubstitute" ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

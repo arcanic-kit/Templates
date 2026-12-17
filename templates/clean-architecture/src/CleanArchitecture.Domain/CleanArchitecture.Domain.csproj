@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The innermost layer: no project references, and no persistence or web technology.
+       Arcanic.Repository.Abstractions gives Entity, AggregateRoot and the repository interfaces (interfaces only);
+       Arcanic.Result lets the domain's rules return failures instead of throwing. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Repository.Abstractions" />
+    <PackageReference Include="Arcanic.Result" />
+  </ItemGroup>
+
+</Project>

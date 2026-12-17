@@ -1,0 +1,37 @@
+{
+  // Open this template's folder (templates/clean-architecture) as the VS Code workspace for these to apply.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // The whole app under Aspire: the dashboard (traces, metrics, logs) and the Web API. Needs the C# Dev Kit
+      // extension, which starts the AppHost with its "http" launch profile and debugs the projects it starts.
+      "name": "AppHost (Aspire dashboard)",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/aspire/CleanArchitecture.AppHost/CleanArchitecture.AppHost.csproj",
+      "launchConfigurationId": "TargetFramework=;http"
+    },
+    {
+      // The Web API alone, at http://localhost:5180, opening the Scalar UI once it listens. Needs only the C#
+      // extension. Runs from the project's folder, so the SQLite database (app.db) is created there.
+      "name": "WebApi",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/CleanArchitecture.WebApi/bin/Debug/net11.0/CleanArchitecture.WebApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/CleanArchitecture.WebApi",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5180",
+        "OTEL_SEMCONV_STABILITY_OPT_IN": "database"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/scalar"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# A walk through the API. Run the AppHost (or the WebApi alone), then send the requests in order: the ids returned by
+# the first requests are reused by the next ones.
+@baseUrl = http://localhost:5180
+
+### Create a product
+# @name createKeyboard
+POST {{baseUrl}}/v1/products
+Content-Type: application/json
+
+{ "name": "Mechanical keyboard", "sku": "KB-001", "price": 89.90 }
+
+### Create another product
+# @name createMouse
+POST {{baseUrl}}/v1/products
+Content-Type: application/json
+
+{ "name": "Wireless mouse", "sku": "MS-001", "price": 29.90 }
+
+### Search products (query string)
+GET {{baseUrl}}/v1/products?name=key&take=10
+
+### Get a product (route value)
+GET {{baseUrl}}/v1/products/{{createKeyboard.response.body.$.data.id}}
+
+### Change a product's price (route value + body)
+PUT {{baseUrl}}/v1/products/{{createKeyboard.response.body.$.data.id}}/price
+Content-Type: application/json
+
+{ "price": 79.90 }
+
+### Place an order
+# @name placeOrder
+POST {{baseUrl}}/v1/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "ada@example.com",
+  "lines": [
+    { "productId": "{{createKeyboard.response.body.$.data.id}}", "quantity": 1 },
+    { "productId": "{{createMouse.response.body.$.data.id}}", "quantity": 2 }
+  ]
+}
+
+### Get the order: the lines keep the prices they were ordered at
+GET {{baseUrl}}/v1/orders/{{placeOrder.response.body.$.data.id}}
+
+### Cancel the order
+POST {{baseUrl}}/v1/orders/{{placeOrder.response.body.$.data.id}}/cancel
+
+### Cancel it again: 409 Conflict (Order.AlreadyCancelled, a domain rule)
+POST {{baseUrl}}/v1/orders/{{placeOrder.response.body.$.data.id}}/cancel
+
+### Deactivate the mouse
+POST {{baseUrl}}/v1/products/{{createMouse.response.body.$.data.id}}/deactivate
+
+### Order the deactivated mouse: 409 Conflict (Order.ProductUnavailable)
+POST {{baseUrl}}/v1/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "ada@example.com",
+  "lines": [ { "productId": "{{createMouse.response.body.$.data.id}}", "quantity": 1 } ]
+}
+
+### Same SKU again: 409 Conflict (Product.DuplicateSku)
+POST {{baseUrl}}/v1/products
+Content-Type: application/json
+
+{ "name": "Another keyboard", "sku": "kb-001", "price": 49.90 }
+
+### Invalid request: 400, rejected by the validator before the endpoint runs
+POST {{baseUrl}}/v1/orders
+Content-Type: application/json
+
+{ "customerEmail": "not-an-email", "lines": [] }
+
+### Unknown order: 404 Not Found
+GET {{baseUrl}}/v1/orders/00000000-0000-0000-0000-000000000001
+
+### Health: every check, the database's included
+GET {{baseUrl}}/health

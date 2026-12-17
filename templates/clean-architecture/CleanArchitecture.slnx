@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CleanArchitecture.Domain/CleanArchitecture.Domain.csproj" />
+    <Project Path="src/CleanArchitecture.Application/CleanArchitecture.Application.csproj" />
+    <Project Path="src/CleanArchitecture.Infrastructure/CleanArchitecture.Infrastructure.csproj" />
+    <Project Path="src/CleanArchitecture.WebApi/CleanArchitecture.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/aspire/">
+    <Project Path="aspire/CleanArchitecture.AppHost/CleanArchitecture.AppHost.csproj" />
+    <Project Path="aspire/CleanArchitecture.ServiceDefaults/CleanArchitecture.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CleanArchitecture.Domain.UnitTests/CleanArchitecture.Domain.UnitTests.csproj" />
+    <Project Path="tests/CleanArchitecture.Application.UnitTests/CleanArchitecture.Application.UnitTests.csproj" />
+    <Project Path="tests/CleanArchitecture.WebApi.UnitTests/CleanArchitecture.WebApi.UnitTests.csproj" />
+  </Folder>
+</Solution>
