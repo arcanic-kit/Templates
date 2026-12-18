@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Notifications module's unit tests. A module is tested on its own: this project references the Notifications module (whose
+       internals it can see) and, through it, at most the other modules' contracts. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Notifications\ModularMonolith.Notifications\ModularMonolith.Notifications.csproj" />
+  </ItemGroup>
+
+</Project>

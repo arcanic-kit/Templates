@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- What the Ordering module tells the other modules: the integration events it publishes. Records only, no logic.
+       A module that reacts to orders references this project, never ModularMonolith.Ordering itself. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Mediator.Event.Abstractions" />
+  </ItemGroup>
+
+</Project>

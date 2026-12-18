@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ModularMonolith.Shared/ModularMonolith.Shared.csproj" />
+    <Project Path="src/ModularMonolith.WebApi/ModularMonolith.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/ModularMonolith.Catalog/ModularMonolith.Catalog.csproj" />
+    <Project Path="src/Modules/Catalog/ModularMonolith.Catalog.Contracts/ModularMonolith.Catalog.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Ordering/">
+    <Project Path="src/Modules/Ordering/ModularMonolith.Ordering/ModularMonolith.Ordering.csproj" />
+    <Project Path="src/Modules/Ordering/ModularMonolith.Ordering.Contracts/ModularMonolith.Ordering.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/ModularMonolith.Notifications/ModularMonolith.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/aspire/">
+    <Project Path="aspire/ModularMonolith.AppHost/ModularMonolith.AppHost.csproj" />
+    <Project Path="aspire/ModularMonolith.ServiceDefaults/ModularMonolith.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ModularMonolith.Catalog.UnitTests/ModularMonolith.Catalog.UnitTests.csproj" />
+    <Project Path="tests/ModularMonolith.Ordering.UnitTests/ModularMonolith.Ordering.UnitTests.csproj" />
+    <Project Path="tests/ModularMonolith.Notifications.UnitTests/ModularMonolith.Notifications.UnitTests.csproj" />
+    <Project Path="tests/ModularMonolith.ArchitectureTests/ModularMonolith.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

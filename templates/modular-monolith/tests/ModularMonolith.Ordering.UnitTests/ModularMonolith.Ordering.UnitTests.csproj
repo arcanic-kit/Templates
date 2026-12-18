@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Ordering module's unit tests. A module is tested on its own: this project references the Ordering module (whose
+       internals it can see) and, through it, at most the other modules' contracts. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.FluentValidation.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Ordering\ModularMonolith.Ordering\ModularMonolith.Ordering.csproj" />
+  </ItemGroup>
+
+</Project>

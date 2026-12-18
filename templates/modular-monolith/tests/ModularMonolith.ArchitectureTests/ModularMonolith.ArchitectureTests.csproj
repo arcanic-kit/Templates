@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Checks the module boundaries the compiler alone doesn't: what each module's assembly references and exposes. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Catalog\ModularMonolith.Catalog\ModularMonolith.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Ordering\ModularMonolith.Ordering\ModularMonolith.Ordering.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ModularMonolith.Notifications\ModularMonolith.Notifications.csproj" />
+  </ItemGroup>
+
+</Project>

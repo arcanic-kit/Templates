@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Catalog module: the products, from their endpoints to their tables, organized in vertical slices. Every
+       type is internal except CatalogModule, which the host calls to add the module. Other modules reach it only
+       through ModularMonolith.Catalog.Contracts. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.Endpoints.Abstractions" />
+    <PackageReference Include="Arcanic.FluentValidation" />
+    <PackageReference Include="Arcanic.Mediator.Command.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Query.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Request.Abstractions" />
+    <PackageReference Include="Arcanic.Repository.EntityFrameworkCore" />
+    <PackageReference Include="Arcanic.Result" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\ModularMonolith.Shared\ModularMonolith.Shared.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Catalog.Contracts\ModularMonolith.Catalog.Contracts.csproj" />
+  </ItemGroup>
+
+  <!-- The module's unit tests see its internals, and so does NSubstitute's proxy assembly, to substitute its internal
+       interfaces (IUnitOfWork-served repositories, IEmailSender, ...). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ModularMonolith.Catalog.UnitTests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>

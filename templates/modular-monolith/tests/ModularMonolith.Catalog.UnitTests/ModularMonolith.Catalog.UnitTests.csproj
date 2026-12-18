@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Catalog module's unit tests. A module is tested on its own: this project references the Catalog module (whose
+       internals it can see) and, through it, at most the other modules' contracts. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.FluentValidation.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Catalog\ModularMonolith.Catalog\ModularMonolith.Catalog.csproj" />
+  </ItemGroup>
+
+</Project>

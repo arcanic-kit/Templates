@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Ordering module: the orders, from their endpoints to their tables, organized in vertical slices. Every
+       type is internal except OrderingModule, which the host calls to add the module. Other modules reach it only
+       through ModularMonolith.Ordering.Contracts. It knows the products only through ModularMonolith.Catalog.Contracts. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.Endpoints.Abstractions" />
+    <PackageReference Include="Arcanic.FluentValidation" />
+    <PackageReference Include="Arcanic.Mediator.Command.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Event.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Query.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Request.Abstractions" />
+    <PackageReference Include="Arcanic.Repository.EntityFrameworkCore" />
+    <PackageReference Include="Arcanic.Result" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\ModularMonolith.Shared\ModularMonolith.Shared.csproj" />
+    <ProjectReference Include="..\..\Catalog\ModularMonolith.Catalog.Contracts\ModularMonolith.Catalog.Contracts.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Ordering.Contracts\ModularMonolith.Ordering.Contracts.csproj" />
+  </ItemGroup>
+
+  <!-- The module's unit tests see its internals, and so does NSubstitute's proxy assembly, to substitute its internal
+       interfaces (IUnitOfWork-served repositories, IEmailSender, ...). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ModularMonolith.Ordering.UnitTests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>

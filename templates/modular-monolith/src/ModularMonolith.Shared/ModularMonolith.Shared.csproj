@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The few building blocks every module shares, and nothing about any business: the API's version group, the
+       pipeline behaviors, and the one AppDbContext each module adds its own tables to, with its migrations. Modules
+       reference it; it references no module. Anything business-specific belongs in a module, never here. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Endpoints.Abstractions" />
+    <PackageReference Include="Arcanic.Mediator.Abstractions" />
+    <PackageReference Include="Arcanic.Result" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+
+</Project>

@@ -145,6 +145,8 @@ Both templates implement the same API with the same libraries, so they can be co
 | Boundaries enforced by | conventions | project references |
 | Suits | APIs where features change independently and a team wants to move fast | larger systems where the domain must stay independent of the database and the web framework |
 
+> 🧱 Growing past one team or one business area? The [Modular Monolith template](../modular-monolith) splits the same API into modules, each organized in slices like this one.
+
 ## 📋 Start your own project from it
 
 1. Copy this folder. It is self-contained: its own `global.json`, `Directory.Build.props`, `Directory.Packages.props` and `.editorconfig`.

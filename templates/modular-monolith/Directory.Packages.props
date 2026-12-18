@@ -1,0 +1,64 @@
+<Project>
+
+  <!-- Every package version of the solution, in one place: projects reference packages without a version. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Arcanic Kit -->
+  <ItemGroup>
+    <PackageVersion Include="Arcanic.Endpoints" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.FluentValidation" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.Health" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.OpenTelemetry" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.Result" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Endpoints.Security" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.FluentValidation" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.FluentValidation.Testing" Version="11.0.1" />
+    <PackageVersion Include="Arcanic.Mediator.Abstractions" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Command" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Command.Abstractions" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Event" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Event.Abstractions" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.OpenTelemetry" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Query" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Query.Abstractions" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Mediator.Request.Abstractions" Version="11.1.1" />
+    <PackageVersion Include="Arcanic.Repository.EntityFrameworkCore" Version="11.0.0" />
+    <PackageVersion Include="Arcanic.Repository.OpenTelemetry" Version="11.0.0" />
+    <PackageVersion Include="Arcanic.Result" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- ASP.NET Core and EF Core -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.0" />
+  </ItemGroup>
+
+  <!-- Aspire and OpenTelemetry -->
+  <ItemGroup>
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="11.0.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" Version="1.21.0-beta.2" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+  </ItemGroup>
+
+  <!-- Tests -->
+  <ItemGroup>
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+
+</Project>

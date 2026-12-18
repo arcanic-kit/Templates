@@ -129,11 +129,74 @@
     },
     {
       "id": "modular-monolith",
-      "name": "Modular Monolith",
-      "status": "planned",
+      "name": "Modular Monolith Web API",
+      "status": "stable",
       "path": "templates/modular-monolith",
-      "description": "Several business modules in one deployable app, each with its own layers and data, talking through events.",
-      "features": []
+      "description": "One deployable ASP.NET Core Web API made of business modules (Catalog, Ordering, Notifications), one project each, internal except an entry point. Modules talk only through Contracts projects: a cross-module query sent through the mediator, and an integration event published after the save. Inside a module, use cases are vertical slices. One shared DbContext and unit of work, with module-prefixed tables; architecture tests enforce the boundaries. Uses every Arcanic Kit library, with OpenTelemetry and .NET Aspire. Sample domain: products and orders, the same API as clean-architecture and vertical-slice.",
+      "useWhen": [
+        "A larger system split by business capability, where several teams or areas must change independently inside one deployable app",
+        "Modules that may later be extracted to services of their own",
+        "A reference for module boundaries, cross-module queries and integration events with Arcanic.Mediator"
+      ],
+      "architecture": "modular-monolith",
+      "dotnet": "net11.0",
+      "database": "sqlite",
+      "requiresDocker": false,
+      "solution": "templates/modular-monolith/ModularMonolith.slnx",
+      "entryPoints": {
+        "appHost": "templates/modular-monolith/aspire/ModularMonolith.AppHost/ModularMonolith.AppHost.csproj",
+        "webApi": "templates/modular-monolith/src/ModularMonolith.WebApi/ModularMonolith.WebApi.csproj"
+      },
+      "docs": {
+        "readme": "templates/modular-monolith/README.md",
+        "conventions": "templates/modular-monolith/AGENTS.md"
+      },
+      "packagesFile": "templates/modular-monolith/Directory.Packages.props",
+      "packages": [
+        "Arcanic.Endpoints",
+        "Arcanic.Endpoints.Abstractions",
+        "Arcanic.Endpoints.FluentValidation",
+        "Arcanic.Endpoints.Health",
+        "Arcanic.Endpoints.OpenTelemetry",
+        "Arcanic.Endpoints.Result",
+        "Arcanic.Endpoints.Security",
+        "Arcanic.FluentValidation",
+        "Arcanic.Mediator.Abstractions",
+        "Arcanic.Mediator.Command",
+        "Arcanic.Mediator.Command.Abstractions",
+        "Arcanic.Mediator.Event",
+        "Arcanic.Mediator.Event.Abstractions",
+        "Arcanic.Mediator.OpenTelemetry",
+        "Arcanic.Mediator.Query",
+        "Arcanic.Mediator.Query.Abstractions",
+        "Arcanic.Mediator.Request.Abstractions",
+        "Arcanic.Repository.EntityFrameworkCore",
+        "Arcanic.Repository.OpenTelemetry",
+        "Arcanic.Result"
+      ],
+      "features": [
+        "modular-monolith",
+        "module-contracts",
+        "integration-events",
+        "architecture-tests",
+        "vertical-slice",
+        "ddd-aggregates",
+        "cqrs",
+        "pipeline-behaviors",
+        "repr-endpoints",
+        "api-versioning",
+        "request-validation",
+        "result-pattern",
+        "repository",
+        "unit-of-work",
+        "ef-core-migrations",
+        "rate-limiting",
+        "health-checks",
+        "opentelemetry",
+        "aspire",
+        "openapi",
+        "unit-tests"
+      ]
     }
   ]
 }

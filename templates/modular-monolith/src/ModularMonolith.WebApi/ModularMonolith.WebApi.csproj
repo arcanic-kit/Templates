@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- The host: one process that runs every module. It adds the modules, registers what they share (the database,
+       the mediator, the endpoints, validation, telemetry) by scanning their assemblies, and is the startup project
+       for `dotnet ef`. No business code here: that's in the modules. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Endpoints" />
+    <PackageReference Include="Arcanic.Endpoints.FluentValidation" />
+    <PackageReference Include="Arcanic.Endpoints.Health" />
+    <PackageReference Include="Arcanic.Endpoints.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Endpoints.Result" />
+    <PackageReference Include="Arcanic.Endpoints.Security" />
+    <PackageReference Include="Arcanic.FluentValidation" />
+    <PackageReference Include="Arcanic.Mediator.Command" />
+    <PackageReference Include="Arcanic.Mediator.Event" />
+    <PackageReference Include="Arcanic.Mediator.OpenTelemetry" />
+    <PackageReference Include="Arcanic.Mediator.Query" />
+    <PackageReference Include="Arcanic.Repository.EntityFrameworkCore" />
+    <PackageReference Include="Arcanic.Repository.OpenTelemetry" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <!-- For `dotnet ef` (the migrations are in ModularMonolith.Shared), at design time only: not shipped with the app. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\aspire\ModularMonolith.ServiceDefaults\ModularMonolith.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\ModularMonolith.Shared\ModularMonolith.Shared.csproj" />
+    <ProjectReference Include="..\Modules\Catalog\ModularMonolith.Catalog\ModularMonolith.Catalog.csproj" />
+    <ProjectReference Include="..\Modules\Ordering\ModularMonolith.Ordering\ModularMonolith.Ordering.csproj" />
+    <ProjectReference Include="..\Modules\Notifications\ModularMonolith.Notifications\ModularMonolith.Notifications.csproj" />
+  </ItemGroup>
+
+</Project>

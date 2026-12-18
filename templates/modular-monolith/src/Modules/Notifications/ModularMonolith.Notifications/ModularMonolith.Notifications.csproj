@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Notifications module: emails the customers. It has no endpoint and no table: it only reacts to the other
+       modules' integration events, through their contracts. Every type is internal except NotificationsModule. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Arcanic.Mediator.Event.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Ordering\ModularMonolith.Ordering.Contracts\ModularMonolith.Ordering.Contracts.csproj" />
+  </ItemGroup>
+
+  <!-- The module's unit tests see its internals, and so does NSubstitute's proxy assembly, to substitute its internal
+       interfaces (IUnitOfWork-served repositories, IEmailSender, ...). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ModularMonolith.Notifications.UnitTests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>

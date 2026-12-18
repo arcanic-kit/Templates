@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- What the Catalog module offers the other modules, and all they may know of it: the messages they can send it
+       and what it answers. Interfaces and records only, no logic. Another module references this project, never
+       ModularMonolith.Catalog itself. -->
+  <ItemGroup>
+    <PackageReference Include="Arcanic.Mediator.Query.Abstractions" />
+    <PackageReference Include="Arcanic.Result" />
+  </ItemGroup>
+
+</Project>

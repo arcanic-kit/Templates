@@ -26,6 +26,18 @@ updates:
       tests:
         patterns: [ "xunit*", "NSubstitute" ]
 
+  - package-ecosystem: nuget
+    directory: /templates/modular-monolith
+    schedule:
+      interval: weekly
+    groups:
+      arcanic:
+        patterns: [ "Arcanic.*" ]
+      dotnet:
+        patterns: [ "Microsoft.*", "Aspire.*", "OpenTelemetry*" ]
+      tests:
+        patterns: [ "xunit*", "NSubstitute" ]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
