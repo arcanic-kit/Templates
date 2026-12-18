@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  📖 Documentation for each library: <a href="https://arcanic.io">arcanic.io</a>
+  📖 Documentation for each library: <a href="https://arcanic-kit.com">arcanic-kit.com</a>
 </p>
 
 ## 🌟 Features
@@ -122,7 +122,7 @@ To add a template, follow [docs/adding-a-template.md](docs/adding-a-template.md)
 ## 💬 Support
 
 - 🐛 [Report an issue](https://github.com/arcanic-kit/Templates/issues)
-- 📖 [Library documentation](https://arcanic.io)
+- 📖 [Library documentation](https://arcanic-kit.com)
 
 ## 📄 License
 
