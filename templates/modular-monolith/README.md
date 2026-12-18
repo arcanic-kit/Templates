@@ -136,14 +136,28 @@ tests/
 
 Arcanic.Repository has one unit of work per application, so the modules share one `AppDbContext`. It has no tables of its own: each module registers an `IModuleModel` that maps its entities to tables carrying its prefix, and reads them with `Set<TEntity>()`. A module can't query another module's tables because it can't name their entity types, and no foreign key crosses modules (an order line keeps the product's id, name and price). The migrations live next to `AppDbContext` in Shared, one history for the whole database; `dotnet ef` builds them through the host, the one project that adds every module.
 
-### ⚖️ Which template?
+<a id="pros-and-cons"></a>
 
-| | [Clean Architecture](../clean-architecture) | [Vertical Slice](../vertical-slice) | Modular Monolith |
-|---|---|---|---|
-| Organized by | layer | feature | business capability, then feature |
-| Projects for the app | 4 | 1 | 1 per module + its contracts, Shared, the host |
-| Boundaries enforced by | project references | conventions | project references, `internal`, architecture tests |
-| Suits | a domain that must stay independent of its frameworks | an API whose features change independently | a larger system, several teams, or modules that may become services |
+## ⚖️ Pros and cons
+
+✅ **Pros**
+
+- 🚧 **Boundaries the build enforces**: a module can't reference another module, its types are `internal`, and the architecture tests fail when a rule is broken.
+- 👥 **Independent business areas**: a team can own a module and change its insides freely, as long as its contracts hold.
+- 📦 **One deployment, one process**: module-to-module calls are in-process method calls, so there's no network latency, no distributed transaction, and one trace and one debugger session for a whole request. Much cheaper to run than microservices.
+- 🚀 **A way out**: everything a module offers is already a contract, so a module can later become a service of its own.
+- 🍰 **Simple inside**: each module is organized in vertical slices, with the same low ceremony as the [Vertical Slice template](../vertical-slice).
+
+⚠️ **Cons**
+
+- 🔌 **The most wiring**: a project per module plus its contracts, a registration and an assembly entry in the host, and tests that know every module.
+- 🔗 **Crossing a boundary costs more**: data from another module comes through a contract query, never a join, and some of it is copied (an order line keeps the product's name and price).
+- ✏️ **Boundaries are hard to draw, and costly to move**: split the domain the wrong way and every feature crosses modules; merging or splitting modules later touches contracts, tables and tests.
+- 🗄️ **Isolated in code, not in the database**: the modules share one database, one unit of work and one migration history (a limit of Arcanic.Repository), and they can't be deployed or scaled one by one.
+- 📬 **Events in the request**: an integration event is handled in-process after the save, so a failing handler doesn't undo the order, and an event can be lost if the process stops. An outbox fixes that (see Next steps).
+- 🐘 **Heavy for a small API**: with one team and one business area, the boundaries cost more than they protect.
+
+➡️ For one team and one business area, see [Vertical Slice](../vertical-slice); for a domain kept independent of its frameworks, [Clean Architecture](../clean-architecture). The three are [compared side by side](../../README.md#which-template).
 
 ## 📋 Start your own project from it
 

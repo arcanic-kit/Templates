@@ -18,7 +18,7 @@
 
 A small online shop with two aggregates, **Products** and **Orders**, written as a real application would be: CQRS use cases, REPR endpoints, the Result pattern, repositories with a unit of work, validation, OpenTelemetry and .NET Aspire.
 
-> ⚖️ The [Vertical Slice template](../vertical-slice) implements the same API in one project, organized by feature: compare the two to choose.
+> ⚖️ The [Vertical Slice](../vertical-slice) and [Modular Monolith](../modular-monolith) templates implement the same API: see the [pros and cons](#pros-and-cons) below, and the [comparison of the three](../../README.md#which-template).
 
 ## 🌟 What it shows
 
@@ -126,6 +126,28 @@ tests/
 ➡️ Dependencies only point inward: **Domain ← Application ← Infrastructure ← WebApi**.
 
 > 🤖 The conventions (what goes where, naming, how to add an aggregate, a use case or an endpoint) are in [AGENTS.md](AGENTS.md).
+
+<a id="pros-and-cons"></a>
+
+## ⚖️ Pros and cons
+
+✅ **Pros**
+
+- 🛡️ **The business rules depend on nothing technical**: Domain and Application don't reference EF Core or ASP.NET Core, and the compiler refuses a dependency that points the wrong way.
+- 🧪 **Easy to test in isolation**: the aggregates are tested without any mock, and the handlers with substituted repositories, without a database or an HTTP server.
+- 🔁 **Replaceable infrastructure**: another database, email provider or framework version changes Infrastructure (or WebApi) only.
+- 🧭 **A layout most .NET developers know**: newcomers know where an entity, a use case or an endpoint goes.
+- 📖 **Explicit intent**: write repositories for the aggregates, read repositories for queries, and one use case per command or query.
+
+⚠️ **Cons**
+
+- 📚 **A use case is spread out**: about seven files in four projects (endpoint, request, validator, response, command, handler, DTO), so a small change touches several places.
+- 🔄 **Mapping between layers**: request to command, entity to DTO, DTO to response, much of it boilerplate.
+- 🧱 **EF Core behind abstractions**: a new kind of query, or a projection, needs a repository method rather than a LINQ query in the handler.
+- 🗂️ **Organized by technical concern**: the code of one feature is far apart, and the folders say little about what the application does.
+- 🐘 **Heavy for simple APIs**: when most endpoints are CRUD with few rules, the layers cost more than they protect.
+
+➡️ For less ceremony, see [Vertical Slice](../vertical-slice); for a system split by business area, [Modular Monolith](../modular-monolith).
 
 ## 📋 Start your own project from it
 

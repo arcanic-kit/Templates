@@ -27,6 +27,7 @@ Every template follows the same contract, so readers and AI agents find the same
    - *🚀 Run it*;
    - *🔄 How a request flows* (or the template's equivalent);
    - *📂 Project layout*;
+   - *⚖️ Pros and cons*: what the architecture is good at and what it costs, under an `<a id="pros-and-cons"></a>` anchor (an emoji heading has no stable anchor), linking to the other templates;
    - *📋 Start your own project from it*;
    - *🧭 Next steps*: what was left out on purpose.
 
@@ -35,7 +36,7 @@ Every template follows the same contract, so readers and AI agents find the same
 8. **Comments explain why** a piece of code is the way it is, as a reader learning the pattern needs.
 9. **An entry in [templates.json](../templates.json)** with every field the Clean Architecture entry has. Change `status` from `planned` to `preview` or `stable` when the folder exists.
 10. **An entry in [.github/dependabot.yml](../.github/dependabot.yml)** for the template's folder.
-11. **A row in the root [README.md](../README.md)** tables (templates, libraries used).
+11. **A row in the root [README.md](../README.md)** tables (templates, libraries used), and a column in its *⚖️ Which template?* comparison.
 
 ## Checklist
 

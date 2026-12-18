@@ -39,7 +39,27 @@
 | 🍰 [**Vertical Slice**](templates/vertical-slice) | The same API in one project, organized by feature: each use case is one file, from its endpoint to its data access. Commands go through the aggregates; queries read the database directly. | ✅ Stable |
 | 🧱 [**Modular Monolith**](templates/modular-monolith) | The same API split into business modules (Catalog, Ordering, Notifications) in one app. Modules talk only through contracts: a query sent through the mediator, and an integration event. Architecture tests keep the boundaries. | ✅ Stable |
 
-> ⚖️ Not sure which one to pick? The three templates implement the same API with the same libraries: the [Modular Monolith README](templates/modular-monolith) compares them side by side.
+<a id="which-template"></a>
+
+## ⚖️ Which template?
+
+The three templates implement the same API with the same libraries, so they can be compared file by file. They differ in how the code is organized, and in what keeps it organized.
+
+| | 🏛️ Clean Architecture | 🍰 Vertical Slice | 🧱 Modular Monolith |
+|---|---|---|---|
+| Organized by | technical layer | feature | business module, then feature |
+| A use case is | about seven files in four projects | one file | one file, inside its module |
+| Projects for the app | 4 | 1 | 1 per module (+ its contracts), Shared, the host |
+| Writes | through the aggregates and the unit of work | the same | the same |
+| Reads | read repositories, DTOs mapped to responses | the `DbContext`, projected into the response | the same, from the module's own tables only |
+| Boundaries enforced by | project references | conventions and code review | project references, `internal` types, architecture tests |
+| ✅ Best at | keeping the business rules independent of the database and the web framework | changing a feature in one place, with little ceremony | keeping business areas apart as the system and the team grow |
+| ⚠️ Costs | the most files and mapping per feature | nothing but discipline keeps the code apart | the most wiring; boundaries drawn wrong are costly to move |
+| Pick it for | an API with rich business rules, a long life, or frameworks that may change | a small or medium API where features change independently | a larger system, several teams, or modules that may become services |
+
+Each template's README lists its pros and cons in detail: [Clean Architecture](templates/clean-architecture#pros-and-cons), [Vertical Slice](templates/vertical-slice#pros-and-cons), [Modular Monolith](templates/modular-monolith#pros-and-cons).
+
+> 💡 Not sure? Start with **Vertical Slice**: it is the least code to read and to change. Move to **Modular Monolith** when separate business areas or teams appear, and pick **Clean Architecture** when the domain rules are the heart of the application.
 
 ## 🚀 Quick start
 

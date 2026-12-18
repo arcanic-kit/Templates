@@ -132,20 +132,27 @@ tests/
 
 > 🤖 The conventions (what goes in a slice, how commands and queries differ, how to add a slice, an event or a feature area) are in [AGENTS.md](AGENTS.md).
 
-### ⚖️ Vertical Slice or Clean Architecture?
+<a id="pros-and-cons"></a>
 
-Both templates implement the same API with the same libraries, so they can be compared file by file.
+## ⚖️ Pros and cons
 
-| | Vertical Slice | [Clean Architecture](../clean-architecture) |
-|---|---|---|
-| A use case is | one file | about seven files in four projects |
-| Organized by | feature | layer |
-| Writes | through the aggregates and the unit of work | the same |
-| Reads | `DbContext`, projected into the response | read repositories, DTOs, mapped to responses |
-| Boundaries enforced by | conventions | project references |
-| Suits | APIs where features change independently and a team wants to move fast | larger systems where the domain must stay independent of the database and the web framework |
+✅ **Pros**
 
-> 🧱 Growing past one team or one business area? The [Modular Monolith template](../modular-monolith) splits the same API into modules, each organized in slices like this one.
+- 🎯 **A feature is in one place**: one file from the endpoint to the data access, so a change is one diff to write and to review, and features rarely conflict with each other.
+- 🪶 **Little ceremony**: one project, no mapping layers, no repository for reads. Queries project the `DbContext` straight into the response, which is also the fastest way to read.
+- 🧩 **Each slice picks what it needs**: a query stays a simple LINQ query; a command with business rules goes through an aggregate.
+- 🔍 **Easy to find and to delete**: the folders name the features (`Features/Products/CreateProduct.cs`), and removing a feature means removing a file.
+- 🚀 **Quick to start**: the least code to read of the three templates.
+
+⚠️ **Cons**
+
+- 🧱 **Boundaries are conventions only**: everything is in one project, so nothing stops a slice from calling another slice, or the domain from using EF Core. Code review keeps the rules.
+- ♻️ **Some duplication**: similar queries or mappings repeat across slices. It is deliberate (slices stay independent), but it needs watching.
+- 🧠 **Logic can drift into handlers**: rules belong in the aggregates; with everything in reach, it's easy to write them in the handler instead.
+- 🗄️ **Reads are tied to EF Core**: query handlers use the `DbContext` directly, so changing the data access means changing every query slice.
+- 📈 **One project at scale**: past a few dozen features or several teams, one project gets hard to navigate and gives no way to keep business areas apart.
+
+➡️ Growing past one team or one business area? The [Modular Monolith template](../modular-monolith) splits the same API into modules, each organized in slices like this one. For a domain kept independent of its frameworks, see [Clean Architecture](../clean-architecture). The three are [compared side by side](../../README.md#which-template).
 
 ## 📋 Start your own project from it
 
