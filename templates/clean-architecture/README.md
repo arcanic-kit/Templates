@@ -125,7 +125,7 @@ tests/
 
 ➡️ Dependencies only point inward: **Domain ← Application ← Infrastructure ← WebApi**.
 
-> 🤖 The conventions (what goes where, naming, how to add an aggregate, a use case or an endpoint) are in [AGENTS.md](AGENTS.md). Opened in Claude Code, the folder offers the [Arcanic Kit plugin](https://arcanic-kit.com/docs/claude-code) (`.claude/settings.json`), which follows these conventions.
+> 🤖 The conventions (what goes where, naming, how to add an aggregate, a use case or an endpoint) are in [AGENTS.md](AGENTS.md). Opened in Claude Code, the folder offers the [Arcanic Kit plugins](https://arcanic-kit.com/docs/claude-code) (`.claude/settings.json`), which follow these conventions.
 
 <a id="pros-and-cons"></a>
 

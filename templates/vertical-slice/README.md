@@ -130,7 +130,7 @@ tests/
 
 ➡️ Slices never use each other. What several slices share lives in `Domain/` or `Common/`.
 
-> 🤖 The conventions (what goes in a slice, how commands and queries differ, how to add a slice, an event or a feature area) are in [AGENTS.md](AGENTS.md). Opened in Claude Code, the folder offers the [Arcanic Kit plugin](https://arcanic-kit.com/docs/claude-code) (`.claude/settings.json`), which follows these conventions.
+> 🤖 The conventions (what goes in a slice, how commands and queries differ, how to add a slice, an event or a feature area) are in [AGENTS.md](AGENTS.md). Opened in Claude Code, the folder offers the [Arcanic Kit plugins](https://arcanic-kit.com/docs/claude-code) (`.claude/settings.json`), which follow these conventions.
 
 <a id="pros-and-cons"></a>
 

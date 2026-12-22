@@ -9,6 +9,11 @@
     }
   },
   "enabledPlugins": {
-    "arcanic@arcanic-kit": true
+    "arcanic@arcanic-kit": true,
+    "arcanic-mediator@arcanic-kit": true,
+    "arcanic-result@arcanic-kit": true,
+    "arcanic-fluentvalidation@arcanic-kit": true,
+    "arcanic-endpoints@arcanic-kit": true,
+    "arcanic-repository@arcanic-kit": true
   }
 }

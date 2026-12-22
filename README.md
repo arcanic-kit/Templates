@@ -112,7 +112,7 @@ With [Claude Code](https://code.claude.com), install the Arcanic Kit plugin. It 
 /plugin install arcanic@arcanic-kit
 ```
 
-The repository and every template have a `.claude/settings.json` that offers the plugin when you open the folder in Claude Code. See [arcanic-kit.com/docs/claude-code](https://arcanic-kit.com/docs/claude-code).
+The repository and every template have a `.claude/settings.json` that offers the plugins (`arcanic` and one per library) when you open the folder in Claude Code. See [arcanic-kit.com/docs/claude-code](https://arcanic-kit.com/docs/claude-code).
 
 ## 📂 Repository layout
 
@@ -122,7 +122,7 @@ templates.json           the catalog: what each template is, where it lives, whi
 docs/                    how to add a template
 assets/                  the logo used by the READMEs
 AGENTS.md                how AI agents should use this repository
-.claude/settings.json    offers the Arcanic Kit plugin to Claude Code
+.claude/settings.json    offers the Arcanic Kit plugins to Claude Code
 ```
 
 ## 🤝 Contributing
