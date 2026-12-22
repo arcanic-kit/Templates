@@ -12,6 +12,7 @@ Every template follows the same contract, so readers and AI agents find the same
    - `.editorconfig`;
    - `dotnet-tools.json` if it needs a tool (`dotnet-ef`, ...);
    - one solution file (`.slnx`) at the root of the folder;
+   - `.claude/settings.json`, which offers the Arcanic Kit Claude Code plugin (copy it from another template);
    - `.vscode/` with `launch.json` (a configuration per runnable entry point), `tasks.json` (`build`, `test`), `extensions.json` and `settings.json` (`dotnet.defaultSolution`), working when the template's folder is opened as the workspace.
 3. **Layout**: `src/` for the application, `tests/` for the tests, `aspire/` for the AppHost and ServiceDefaults if it uses Aspire.
 4. **Builds with no warnings and passes its tests**: `dotnet build` and `dotnet test` from the template's folder.
@@ -44,6 +45,7 @@ Every template follows the same contract, so readers and AI agents find the same
 - [ ] The folder copied to a directory outside the repository still builds and tests
 - [ ] The app runs and its sample requests work (a `.http` file for an API)
 - [ ] `README.md`, `AGENTS.md` and `CLAUDE.md`
+- [ ] `.claude/settings.json`, the same as the other templates'
 - [ ] `templates.json` entry, with `status` `preview` or `stable`
 - [ ] `dependabot.yml` entry
 - [ ] Root README rows

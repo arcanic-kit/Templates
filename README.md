@@ -29,7 +29,7 @@
 - 🔭 **Observable from the first run**: OpenTelemetry traces, metrics and logs in the Aspire dashboard
 - 🪶 **Nothing to install but the SDK**: SQLite databases, no Docker
 - 💻 **Ready for VS Code**: launch configurations, tasks and recommended extensions in every template
-- 🤖 **Ready for AI agents**: a machine-readable catalog ([templates.json](templates.json)) and an `AGENTS.md` with conventions and recipes in every template
+- 🤖 **Ready for AI agents**: a machine-readable catalog ([templates.json](templates.json)), an `AGENTS.md` with conventions and recipes in every template, and the [Claude Code plugin](https://arcanic-kit.com/docs/claude-code) offered by each template's `.claude/settings.json`
 
 ## 🗂️ Templates
 
@@ -105,6 +105,15 @@ Open the Scalar UI (http://localhost:5180/scalar for Clean Architecture, :5190 f
 
 Start with [AGENTS.md](AGENTS.md). It explains how to pick a template from [templates.json](templates.json) (what each template is, when to use it, its entry points, packages and features), and then how to follow that template's own `AGENTS.md`.
 
+With [Claude Code](https://code.claude.com), install the Arcanic Kit plugin. It starts a project from a template and adds features following the template's conventions:
+
+```
+/plugin marketplace add arcanic-kit/claude-plugins
+/plugin install arcanic@arcanic-kit
+```
+
+The repository and every template have a `.claude/settings.json` that offers the plugin when you open the folder in Claude Code. See [arcanic-kit.com/docs/claude-code](https://arcanic-kit.com/docs/claude-code).
+
 ## 📂 Repository layout
 
 ```
@@ -113,6 +122,7 @@ templates.json           the catalog: what each template is, where it lives, whi
 docs/                    how to add a template
 assets/                  the logo used by the READMEs
 AGENTS.md                how AI agents should use this repository
+.claude/settings.json    offers the Arcanic Kit plugin to Claude Code
 ```
 
 ## 🤝 Contributing

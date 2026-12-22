@@ -130,7 +130,7 @@ tests/
 
 ➡️ A module references Shared and other modules' **contracts**, never another module. Contracts reference nothing of the solution.
 
-> 🤖 The conventions (what a module may reference, how modules talk, how to add a slice, a contract or a module) are in [AGENTS.md](AGENTS.md).
+> 🤖 The conventions (what a module may reference, how modules talk, how to add a slice, a contract or a module) are in [AGENTS.md](AGENTS.md). Opened in Claude Code, the folder offers the [Arcanic Kit plugin](https://arcanic-kit.com/docs/claude-code) (`.claude/settings.json`), which follows these conventions.
 
 ### 🗄️ One database, owned table by table
 
