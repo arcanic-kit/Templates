@@ -108,7 +108,7 @@ Start with [AGENTS.md](AGENTS.md). It explains how to pick a template from [temp
 With [Claude Code](https://code.claude.com), install the Arcanic Kit plugin. It starts a project from a template and adds features following the template's conventions:
 
 ```
-/plugin marketplace add arcanic-kit/claude-plugins
+/plugin marketplace add arcanic-kit/arcanic-claude-plugins
 /plugin install arcanic@arcanic-kit
 ```
 
